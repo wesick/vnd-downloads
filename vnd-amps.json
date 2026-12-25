@@ -1,8 +1,12 @@
 {
   "product": "VND AMPS",
-  "version": "0.8.1",
+  "version": "0.10.0",
   "mac": {
-    "url": "https://github.com/wesick/vnd-downloads/releases/download/vnd-amps-v0.8.1/VND-AMPS-0.8.1-Mac.zip",
-    "sha256": "884c43a41fdc5fda141dc76f39b323a5971c5031484a0455e76679593307b48a"
+    "url": "https://github.com/wesick/vnd-downloads/releases/download/vnd-amps-v0.10.0/VND-AMPS-0.10.0-Mac.zip",
+    "sha256": "8d597b8a6b4192cb2297ddd4e71aa78b9aed05dfbcf4b43daa96903ec20d6a2a"
+  },
+  "windows": {
+    "url": "https://github.com/wesick/vnd-downloads/releases/download/vnd-amps-v0.10.0/VND-AMPS-0.10.0-Windows.zip",
+    "sha256": "50d067aa653132e03d77d0314d33f8a67c32d0309e74610357c6acacc54b0a59"
   }
 }
