@@ -1,0 +1,23 @@
+{
+  "product": "VND DRUMS",
+  "version": "1.0.0",
+  "mac": {
+    "url": "https://github.com/wesick/vnd-downloads/releases/download/vnd-drums-v1.0.0/VND-DRUMS-1.0.0-macOS-VST3.zip",
+    "sha256": "7a032430faa5fc87c7dc970fa4075b6e85f1641faf09a6efd2b2069f37b13abc",
+    "size": 9502381
+  },
+  "windows": {
+    "url": "https://github.com/wesick/vnd-downloads/releases/download/vnd-drums-v1.0.0/VND-DRUMS-1.0.0-Windows-VST3.zip",
+    "sha256": "a5642370e370838e5295a7197915395d48bd7f5b6ead1b1a8835637abac8339e",
+    "size": 11027250
+  },
+  "kits": [
+    {
+      "name": "DieAmond",
+      "by": "DrumGizmo.org",
+      "url": "https://github.com/wesick/vnd-downloads/releases/download/vnd-drums-v1.0.0/kit-dieamond.zip",
+      "sha256": "aecaa5e2d15070527abfd10b49d46cf0c7e8a783bb9be52af8d04c03413bb2b7",
+      "size": 284809543
+    }
+  ]
+}
