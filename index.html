@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VND Amps: free guitar and bass amp plugin</title>
+<meta name="description" content="Ten guitar and bass amps in one free VST3 plugin for Windows and Mac.">
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#DCE6E4}a:hover{color:#FF9A4D}
+button:focus-visible,a:focus-visible{outline:3px solid #FF9A4D;outline-offset:3px}
+body{background:#0C1112}
+.pick{min-height:48px;padding:6px 8px;border:1.5px solid #5B6D6B;border-radius:4px;background:transparent;color:#DCE6E4;font:600 16px/1.15 Barlow,sans-serif;cursor:pointer}
+.pick[aria-pressed="true"]{border-color:#FF8A3C;background:#FF8A3C;color:#160A03}
+</style>
+</head>
+<body>
+<div style="background: #0C1112; color: #DCE6E4; font-family: Barlow, sans-serif; font-size: 17px; line-height: 1.5">
+<div style="max-width: 480px; margin: 0 auto">
+
+<header style="position: relative">
+<img src="img/w10.jpg" alt="Dark Magma, a black amp head with five glowing tubes, in a foggy forest" style="display: block; width: 100%; aspect-ratio: 1000 / 1314">
+<div style="position: absolute; top: 0; left: 0; right: 0; padding: 18px 20px 0; display: flex; justify-content: space-between; align-items: center">
+<img src="img/vandal.png" alt="Vandal" style="width: 104px; height: auto">
+</div>
+<h1 style="position: absolute; top: 19%; left: 20px; right: 20px; margin: 0; font-family: 'Pirata One', serif; font-weight: 400; font-size: 72px; line-height: 1; text-align: center">VND Amps</h1>
+</header>
+
+<section style="margin-top: -92px; position: relative; padding: 0 20px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0 0 10px; text-align: center; font-size: 20px; line-height: 1.4">Ten guitar and bass amps<br>in one free plugin.</p>
+<a href="https://github.com/wesick/vnd-downloads/releases/download/vnd-amps-v0.11.0/VND-AMPS-0.11.0-Windows.zip" style="min-height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 4px; background: #FF8A3C; color: #160A03; font-weight: 600; font-size: 18px; text-decoration: none">Download for Windows</a>
+<a href="https://github.com/wesick/vnd-downloads/releases/download/vnd-amps-v0.11.0/VND-AMPS-0.11.0-Mac.zip" style="min-height: 56px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; border: 1.5px solid #FF8A3C; border-radius: 4px; font-weight: 600; font-size: 18px; text-decoration: none">Download for Mac</a>
+<p style="margin: 0; text-align: center; font-size: 15px; color: #A9B8B5">VST3. Mac needs Apple Silicon.</p>
+</section>
+
+<section style="padding: 56px 0 0">
+<h2 style="margin: 0 20px 18px; font-family: 'Pirata One', serif; font-weight: 400; font-size: 42px; line-height: 1.05">Pick your amp</h2>
+<img id="amp-img" src="img/amp11.jpg" alt="Amp head with glowing tubes on a red-lit stage" style="display: block; width: 100%; aspect-ratio: 900 / 463; object-fit: cover">
+<div style="padding: 16px 20px 0">
+<h3 id="amp-name" style="margin: 0; font-family: 'Pirata One', serif; font-weight: 400; font-size: 32px; line-height: 1.1; color: #FF9A4D">V65</h3>
+<p id="amp-line" aria-live="polite" style="margin: 4px 0 20px; min-height: 51px">Stage metal, with a rhythm and a lead channel.</p>
+<p style="margin: 0 0 8px; font-weight: 600">Guitar</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button type="button" class="pick" aria-pressed="false" data-img="img/amp10.jpg" data-alt="Black amp head with glowing tubes in a dark forest" data-line="Tight metal rhythm from somewhere in the woods.">Dark Magma</button>
+<button type="button" class="pick" aria-pressed="true" data-img="img/amp11.jpg" data-alt="Amp head with glowing tubes on a red-lit stage" data-line="Stage metal, with a rhythm and a lead channel.">V65</button>
+<button type="button" class="pick" aria-pressed="false" data-img="img/amp12.jpg" data-alt="Wooden amp head glowing yellow in a swamp" data-line="Big rhythm and super lead, straight out of the swamp.">Black Waters</button>
+<button type="button" class="pick" aria-pressed="false" data-img="img/amp9.jpg" data-alt="Black and gold amp head on grass at sunset" data-line="Rock rhythm that opens up into a hot lead.">Varshal</button>
+<button type="button" class="pick" aria-pressed="false" data-img="img/amp8.jpg" data-alt="Orange amp head with a desert painted on it" data-line="Fat crunch and a wall of desert fuzz.">No Smoking</button>
+<button type="button" class="pick" aria-pressed="false" data-img="img/amp7.jpg" data-alt="Silver amp head in morning light" data-line="Crystal cleans, warm jazz and the edge of breakup.">Clean Vender</button>
+</div>
+<p style="margin: 20px 0 8px; font-weight: 600">Bass</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button type="button" class="pick" aria-pressed="false" data-img="img/amp13.jpg" data-alt="Purple bass amp in a neon garage" data-line="Clean and dirty channels, with a gain knob for each.">HEY!!</button>
+<button type="button" class="pick" aria-pressed="false" data-img="img/amp14.jpg" data-alt="Silver bass amp in an operating room" data-line="Classic clean bass with ultra low and ultra high switches.">Clean AF</button>
+<button type="button" class="pick" aria-pressed="false" data-img="img/amp15.jpg" data-alt="Orange bass amp in the mud of a race track" data-line="Bass grind with dirt under its nails.">Grit Mud</button>
+<button type="button" class="pick" aria-pressed="false" data-img="img/amp16.jpg" data-alt="Red bass amp in a graveyard under the moon" data-line="Dark, distorted bass for the heaviest songs.">BlackDeath Mist</button>
+</div>
+</div>
+</section>
+
+<section style="padding: 56px 0 0">
+<img src="img/pedalboard.jpg" alt="Overdrive, Delay and Room pedals" style="display: block; width: 100%; height: auto">
+<div style="padding: 20px 20px 0">
+<h2 style="margin: 0 0 8px; font-family: 'Pirata One', serif; font-weight: 400; font-size: 42px; line-height: 1.05">Pedals and cabinets included</h2>
+<p style="margin: 0">Overdrive, delay and room for guitar. Compressor and drive for bass.</p>
+<p style="margin: 12px 0 0">Six guitar cabinets with two microphones you can move, or load your own IR.</p>
+</div>
+</section>
+
+<section style="padding: 52px 20px 0">
+<h2 style="margin: 0 0 14px; font-family: 'Pirata One', serif; font-weight: 400; font-size: 42px; line-height: 1.05">How to install</h2>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px">
+<li>Unzip the file.</li>
+<li>Copy VND AMPS.vst3 to your VST3 folder.</li>
+<li>Restart your DAW and add it to a track.</li>
+<li>On a Mac, macOS blocks it the first time. <a href="https://github.com/wesick/vnd-downloads#vnd-amps">Unblock it once</a> in Terminal.</li>
+</ol>
+</section>
+
+<div style="height: 56px"></div>
+</div>
+</div>
+<script>
+document.querySelectorAll('.pick').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.pick').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+    var i = document.getElementById('amp-img');
+    i.src = b.dataset.img; i.alt = b.dataset.alt;
+    document.getElementById('amp-name').textContent = b.textContent;
+    document.getElementById('amp-line').textContent = b.dataset.line;
+  });
+});
+</script>
+</body>
+</html>
