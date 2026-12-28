@@ -1,7 +1,7 @@
 # VND downloads
 
 ## Phase3 (music studio, Windows)
-Download `Phase3-Setup-1.3.0.exe` from [Phase3 1.3.0](https://github.com/wesick/vnd-downloads/releases/tag/phase3-v1.3.0) and run it. VND AMPS comes with it, and VND DRUMS can be added from the installer. Later versions install with the button at the top right of the program.
+Download `Phase3-Setup-1.4.0.exe` from [Phase3 1.4.0](https://github.com/wesick/vnd-downloads/releases/tag/phase3-v1.4.0) and run it. VND AMPS comes with it, and VND DRUMS can be added from the installer. Later versions install with the button at the top right of the program.
 
 ## VND AMPS
 Get the latest version from [Releases](https://github.com/wesick/vnd-downloads/releases/latest).
