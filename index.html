@@ -116,10 +116,10 @@ footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px;border-top:3p
 <footer><div class="in"><span lang="en">Made by Phase3 Audio, with the help of AI</span><span lang="el">Φτιαγμένο από το Phase3 Audio, με τη βοήθεια AI</span><a href="https://www.instagram.com/phase3.audio/"><img class="logo3" src="img/phase3.png" alt="Phase3" width="440" height="205"></a><a href="https://www.instagram.com/phase3.audio/">Instagram</a><a href="https://github.com/wesick/vnd-downloads"><span lang="en">All downloads on GitHub</span><span lang="el">Όλα τα downloads στο GitHub</span></a><span lang="en">VST is a registered trademark of Steinberg Media Technologies GmbH.</span><span lang="el">Το VST είναι σήμα κατατεθέν της Steinberg Media Technologies GmbH.</span></div></footer>
 <script>
 {
-// New version: change VERSION. READY says which files are in the public release.
-const VERSION='0.14.0', READY={Windows:false};
+// New version: change VERSION. READY says which installers are in download/.
+const VERSION='0.14.0', READY={Windows:true};
 const FILE={Windows:'Windows-Setup.exe'};
-const at=`https://github.com/wesick/vnd-downloads/releases/download/vnd-amps-v${VERSION}/VND-AMPS-${VERSION}-`;
+const at=`https://wesick.github.io/vnd-downloads/download/VND-AMPS-${VERSION}-`;
 const $=i=>document.getElementById(i), T=(en,el)=>`<span lang="en">${en}</span><span lang="el">${el}</span>`;
 // Opens in English; #el in the link or the visitor's own choice of language changes that
 const root=document.documentElement;let saved;try{saved=localStorage.getItem('lang')}catch{}
