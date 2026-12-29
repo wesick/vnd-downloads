@@ -35,7 +35,8 @@ h1{font-size:clamp(64px,7vw,104px);line-height:.85}
 figure{margin:0}.amps img{border-radius:4px}.amps b{display:block;margin-top:10px;font-weight:600}.amps span,.note{color:var(--soft);font-size:15px}
 html[lang=en] [lang=el],html[lang=el] [lang=en]{display:none!important}
 .lang{margin-left:8px;text-shadow:none;background:#0e0b0acc}.ask{background:var(--red);color:#fff}.ask h2{font-size:clamp(44px,6vw,72px)}.ask .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px 64px;align-items:end}.ask p{margin-top:16px;font-size:19px}.ask ol{margin:0;font-size:18px}.ask .btn{background:var(--bg);margin-top:28px;width:max-content;max-width:100%}.ask a.btn:hover{background:#000}
-.btn.line{background:#0e0b0acc;outline:1px solid var(--soft)}a.btn.line:hover{background:var(--line)}.logo3{width:150px}.lead{margin-top:10px;color:var(--soft)}.artist{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);margin-top:28px;background:var(--up);border-radius:6px;overflow:hidden}.artist>div{padding:32px;align-self:center}.artist .logo{width:min(260px,100%);margin-bottom:24px}.artist p{margin-top:10px}.artist>img{height:100%;object-fit:cover}
+.btn.line{background:#0e0b0acc;outline:1px solid var(--soft)}a.btn.line:hover{background:var(--line)}.logo3{width:150px}.music{position:fixed;z-index:5;right:max(10px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:grid;place-items:center;width:48px;height:48px;padding:0;margin:0;border-radius:50%;background:#0e0b0aee}.music svg{width:18px;height:18px;fill:currentColor;flex:none}.music .on,.music[aria-pressed=true] .off{display:none}.music[aria-pressed=true] .on{display:block}
+.lead{margin-top:10px;color:var(--soft)}.artist{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);margin-top:28px;background:var(--up);border-radius:6px;overflow:hidden}.artist>div{padding:32px;align-self:center}.artist .logo{width:min(260px,100%);margin-bottom:24px}.artist p{margin-top:10px}.artist>img{height:100%;object-fit:cover}
 .shots{background:var(--up)}.shot{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px 48px;align-items:center}.shot+.shot{margin-top:64px;grid-template-columns:minmax(0,4fr) minmax(0,7fr)}.shot+.shot img{order:2}
 .shot img{border-radius:6px}.shot h2{margin-bottom:14px}
 .how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px;margin-top:28px}
@@ -102,6 +103,8 @@ footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px}footer .in{di
 </div></section>
 <section class="band shots end"><div class="in row"><div><h2 lang="en">Free for Windows, Mac soon</h2><h2 lang="el">Δωρεάν για Windows, σύντομα και για Mac</h2><p>VND AMPS <span id="ver"></span></p></div><div class="dl get"></div></div></section>
 </main>
+<audio id="track" src="audio/locked-in.mp3" loop preload="none"></audio>
+<button class="music" id="music" aria-pressed="false" aria-label="Music: Vandal, Locked in" title="Vandal, Locked in"><svg class="off" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg><svg class="on" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg></button>
 <footer><div class="in"><span lang="en">Made by Vandal, with the help of AI</span><span lang="el">Φτιαγμένο από τους Vandal, με τη βοήθεια AI</span><a href="https://www.instagram.com/p/DY44nBvjIB1/"><img class="logo3" src="img/phase3.png" alt="Phase3" width="440" height="205"></a><a href="https://www.instagram.com/p/DY44nBvjIB1/">Instagram</a><a href="https://github.com/wesick/vnd-downloads"><span lang="en">All downloads on GitHub</span><span lang="el">Όλα τα downloads στο GitHub</span></a><span lang="en">VST is a registered trademark of Steinberg Media Technologies GmbH.</span><span lang="el">Το VST είναι σήμα κατατεθέν της Steinberg Media Technologies GmbH.</span></div></footer>
 <script>
 {
@@ -128,6 +131,18 @@ const artists=[
 ];
 $('artist-list').innerHTML=artists.map(a=>`<article class="artist"><div><img class="logo" src="img/${a.logo}" alt="${a.band}"><h3>${a.amp}</h3><p>${T(a.en,a.el)}</p></div><img src="img/${a.photo}" alt="${a.amp}, ${a.band}" loading="lazy"></article>`).join('');
 const copy=(b,text)=>{const was=b.innerHTML;b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());b.innerHTML=T('Copied','Αντιγράφηκε')}catch{b.innerHTML=T('Could not copy','Δεν αντιγράφηκε')}setTimeout(()=>b.innerHTML=was,2500)})};
+// Music: starts by itself where the browser allows it, otherwise at the first click; fades in and out
+const track=$('track'),mb=$('music'),LEVEL=.6;let fade,want=true,starting=false;
+try{want=localStorage.getItem('music')!='off'}catch{}
+const slide=(to,ms,then)=>{clearInterval(fade);const from=track.volume,t0=performance.now();fade=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);track.volume=from+(to-from)*k;if(k==1){clearInterval(fade);then&&then()}},40)};
+const start=async()=>{if(starting)return;starting=true;try{if(track.paused)track.volume=0;await track.play();mb.setAttribute('aria-pressed',true);slide(LEVEL,2500);unlisten()}catch{}starting=false};
+const stop=()=>{mb.setAttribute('aria-pressed',false);slide(0,1000,()=>track.pause())};
+const first=e=>{if(want&&!mb.contains(e.target))start()};
+const unlisten=()=>{removeEventListener('click',first);removeEventListener('keydown',first)};
+addEventListener('click',first);addEventListener('keydown',first);
+mb.addEventListener('click',()=>{want=mb.getAttribute('aria-pressed')!='true';try{localStorage.setItem('music',want?'on':'off')}catch{}unlisten();want?start():stop()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!track.paused){clearInterval(fade);track.pause()}}else if(mb.getAttribute('aria-pressed')=='true')start()});
+if(want)start();
 copy($('copy-link'),()=>location.href.split('#')[0]);copy($('copy-cmd'),()=>$('cmd').textContent);
 }
 </script>
