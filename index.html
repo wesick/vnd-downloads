@@ -1,96 +1,135 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VND Amps: free guitar and bass amp plugin</title>
-<meta name="description" content="Ten guitar and bass amps in one free VST3 plugin for Windows and Mac.">
-<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<title>VND AMPS</title>
+<meta name="claude:search" content="Download page for VND AMPS, a free VST3 plugin with guitar and bass amps for Windows and Mac, in English and Greek. Invites artists, mainly from Greece, to get a signature amp in the plugin. Shows the ten amps, pedals and cabinet, and how to install. Dark page with large amp photos. Landing page, product page.">
+<meta name="description" content="VND AMPS is a free VST3 amp plugin for guitar and bass, for Windows, with Mac coming soon. Bands from Greece get their own signature amp in it.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="VND AMPS, a free VST amp plugin"><meta property="og:description" content="Ten amps for guitar and bass. Artists get their own signature amp."><meta property="og:type" content="website"><meta property="og:url" content="https://wesick.github.io/vnd-downloads/"><meta property="og:image" content="https://wesick.github.io/vnd-downloads/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap">
 <style>
-body{margin:0}
-a{color:#DCE6E4}a:hover{color:#FF9A4D}
-button:focus-visible,a:focus-visible{outline:3px solid #FF9A4D;outline-offset:3px}
-body{background:#0C1112}
-.pick{min-height:48px;padding:6px 8px;border:1.5px solid #5B6D6B;border-radius:4px;background:transparent;color:#DCE6E4;font:600 16px/1.15 Barlow,sans-serif;cursor:pointer}
-.pick[aria-pressed="true"]{border-color:#FF8A3C;background:#FF8A3C;color:#160A03}
+:root{--bg:#0e0b0a;--up:#1b1513;--ink:#f1e8de;--soft:#b9aca0;--red:#d92b1c;--line:#3a2e29}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:17px/1.55 Commissioner,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(38px,5vw,52px)}h3{font-size:28px}
+p{margin:0;max-width:62ch}img{display:block;width:100%;height:auto}a{color:inherit}
+.band{padding:clamp(44px,7vw,88px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+nav{position:absolute;z-index:2;inset:0 0 auto;padding:8px max(5vw,16px);display:flex;gap:4px 24px;justify-content:flex-end}
+nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;text-shadow:0 1px 6px #000}nav a:hover{text-decoration:underline}
+.hero{position:relative;display:flex;align-items:flex-end;min-height:calc(51vw + 70px);background:url(img/hero.webp) 50% 0/100% auto no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(#0e0b0a66,#0e0b0a00 25%,#0e0b0a00 55%,var(--bg) 88%)}
+.hero>div{position:relative;width:100%;padding:0 max(5vw,16px) 40px}
+.row{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:20px 48px;align-items:flex-end;justify-content:space-between}
+h1{font-size:clamp(64px,7vw,104px);line-height:.85}
+.hero p{font-size:19px;margin-top:14px;max-width:none}.hero .phone p{margin:0;font-size:17px}
+.get{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:grid;align-content:center;min-height:60px;padding:8px 24px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;border-radius:4px;line-height:1.25}
+.btn small{font-weight:400;font-size:14px}a.btn:hover{background:#b92114}
+.btn.wait{background:var(--up);outline:1px solid var(--line)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.phone{display:none}
+.amps{display:grid;gap:28px 16px;margin:24px 0 56px;grid-template-columns:repeat(3,minmax(0,1fr))}.amps.four{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:0}
+figure{margin:0}.amps img{border-radius:4px}.amps b{display:block;margin-top:10px;font-weight:600}.amps span,.note{color:var(--soft);font-size:15px}
+html[lang=en] [lang=el],html[lang=el] [lang=en]{display:none!important}
+.lang{margin-left:8px;text-shadow:none;background:#0e0b0acc}.ask{background:var(--red);color:#fff}.ask h2{font-size:clamp(44px,6vw,72px)}.ask .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px 64px;align-items:end}.ask p{margin-top:16px;font-size:19px}.ask ol{margin:0;font-size:18px}.ask .btn{background:var(--bg);margin-top:28px;width:max-content;max-width:100%}.ask a.btn:hover{background:#000}
+.btn.line{background:#0e0b0acc;outline:1px solid var(--soft)}a.btn.line:hover{background:var(--line)}.logo3{width:150px}.lead{margin-top:10px;color:var(--soft)}.artist{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);margin-top:28px;background:var(--up);border-radius:6px;overflow:hidden}.artist>div{padding:32px;align-self:center}.artist .logo{width:min(260px,100%);margin-bottom:24px}.artist p{margin-top:10px}.artist>img{height:100%;object-fit:cover}
+.shots{background:var(--up)}.shot{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px 48px;align-items:center}.shot+.shot{margin-top:64px;grid-template-columns:minmax(0,4fr) minmax(0,7fr)}.shot+.shot img{order:2}
+.shot img{border-radius:6px}.shot h2{margin-bottom:14px}
+.how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px;margin-top:28px}
+ol{margin:12px 0 0;padding-left:1.3em}li{margin-bottom:10px;padding-left:4px}
+code{background:var(--up);padding:2px 6px;border-radius:3px;font-size:14px;overflow-wrap:anywhere}
+.cmd{display:block;padding:12px;margin:8px 0;border:1px solid var(--line)}
+button{min-height:44px;padding:0 18px;font:600 16px Commissioner,system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--soft);border-radius:4px;cursor:pointer}button:hover{background:var(--line)}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 64px;margin:28px 0 0}dt{font-weight:600}dd{margin:4px 0 0;color:var(--soft)}
+.end p{margin-top:10px}
+footer{padding:28px max(5vw,16px);color:var(--soft);font-size:14px}footer .in{display:flex;align-items:center;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+@media(max-width:760px){
+ .hero{display:block;min-height:0;background:none}.hero::before{display:none}.hero>div{padding-top:20px;padding-bottom:12px}
+ .hero::after{content:"";display:block;position:absolute;top:0;left:0;right:0;height:62vw;background:linear-gradient(#0e0b0a88,#0e0b0a00 35%,#0e0b0a00 75%,var(--bg)),url(img/hero.webp) 50%/cover;z-index:0}
+ .hero{padding-top:58vw}.hero>div{z-index:1}
+ .get,.btn{width:100%}.phone{display:block;width:100%;background:var(--up);padding:16px;border-radius:4px}.phone button{margin-top:12px;width:100%}
+ .amps,.amps.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+ .artist>img{order:-1}.artist>div{padding:24px 16px}
+ .ask .two,.artist,.shot,.shot+.shot,.how,dl{grid-template-columns:minmax(0,1fr)}.shot+.shot img{order:0}
+ nav{justify-content:space-between;gap:4px 10px}nav a{font-size:15px}nav a.sm{display:none}.lang{margin:0}.ask .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div style="background: #0C1112; color: #DCE6E4; font-family: Barlow, sans-serif; font-size: 17px; line-height: 1.5">
-<div style="max-width: 480px; margin: 0 auto">
-
-<header style="position: relative">
-<img src="img/w10.jpg" alt="Dark Magma, a black amp head with five glowing tubes, in a foggy forest" style="display: block; width: 100%; aspect-ratio: 1000 / 1314">
-<div style="position: absolute; top: 0; left: 0; right: 0; padding: 18px 20px 0; display: flex; justify-content: space-between; align-items: center">
-<img src="img/vandal.png" alt="Vandal" style="width: 104px; height: auto">
-</div>
-<h1 style="position: absolute; top: 19%; left: 20px; right: 20px; margin: 0; font-family: 'Pirata One', serif; font-weight: 400; font-size: 72px; line-height: 1; text-align: center">VND Amps</h1>
+<header class="hero">
+ <nav><a href="#artists">Artists</a><a href="#amps"><span lang="en">Amps</span><span lang="el">Ενισχυτές</span></a><a class="sm" href="#install"><span lang="en">Install</span><span lang="el">Εγκατάσταση</span></a><a class="sm" href="#questions"><span lang="en">Questions</span><span lang="el">Ερωτήσεις</span></a><button class="lang" id="lang"><span lang="en">Ελληνικά</span><span lang="el">English</span></button></nav>
+ <div><div class="row">
+  <div><h1>VND AMPS</h1><p lang="en">A free VST amp plugin for guitar and bass.</p><p lang="el">Ένα δωρεάν VST με ενισχυτές για κιθάρα και μπάσο.</p></div>
+  <div class="get"><div class="dl get"></div><a class="btn line" href="#signature"><span lang="en">Get a signature amp</span><span lang="el">Θέλω signature ενισχυτή</span><small lang="en">For bands and artists</small><small lang="el">Για μπάντες και καλλιτέχνες</small></a></div>
+  <div class="phone"><p lang="en">The plugin runs on a computer, not on a phone. Copy the link and open it there.</p><p lang="el">Το plugin μπαίνει σε υπολογιστή, όχι σε κινητό. Κράτα το link και άνοιξέ το από εκεί.</p><button id="copy-link"><span lang="en">Copy link</span><span lang="el">Αντιγραφή link</span></button></div>
+ </div></div>
 </header>
-
-<section style="margin-top: -92px; position: relative; padding: 0 20px; display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0 0 10px; text-align: center; font-size: 20px; line-height: 1.4">Ten guitar and bass amps<br>in one free plugin.</p>
-<a href="https://github.com/wesick/vnd-downloads/releases/download/vnd-amps-v0.11.0/VND-AMPS-0.11.0-Windows.zip" style="min-height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 4px; background: #FF8A3C; color: #160A03; font-weight: 600; font-size: 18px; text-decoration: none">Download for Windows</a>
-<a href="https://github.com/wesick/vnd-downloads/releases/download/vnd-amps-v0.11.0/VND-AMPS-0.11.0-Mac.zip" style="min-height: 56px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; border: 1.5px solid #FF8A3C; border-radius: 4px; font-weight: 600; font-size: 18px; text-decoration: none">Download for Mac</a>
-<p style="margin: 0; text-align: center; font-size: 15px; color: #A9B8B5">VST3. Mac needs Apple Silicon.</p>
-</section>
-
-<section style="padding: 56px 0 0">
-<h2 style="margin: 0 20px 18px; font-family: 'Pirata One', serif; font-weight: 400; font-size: 42px; line-height: 1.05">Pick your amp</h2>
-<img id="amp-img" src="img/amp11.jpg" alt="Amp head with glowing tubes on a red-lit stage" style="display: block; width: 100%; aspect-ratio: 900 / 463; object-fit: cover">
-<div style="padding: 16px 20px 0">
-<h3 id="amp-name" style="margin: 0; font-family: 'Pirata One', serif; font-weight: 400; font-size: 32px; line-height: 1.1; color: #FF9A4D">V65</h3>
-<p id="amp-line" aria-live="polite" style="margin: 4px 0 20px; min-height: 51px">Stage metal, with a rhythm and a lead channel.</p>
-<p style="margin: 0 0 8px; font-weight: 600">Guitar</p>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-<button type="button" class="pick" aria-pressed="false" data-img="img/amp10.jpg" data-alt="Black amp head with glowing tubes in a dark forest" data-line="Tight metal rhythm from somewhere in the woods.">Dark Magma</button>
-<button type="button" class="pick" aria-pressed="true" data-img="img/amp11.jpg" data-alt="Amp head with glowing tubes on a red-lit stage" data-line="Stage metal, with a rhythm and a lead channel.">V65</button>
-<button type="button" class="pick" aria-pressed="false" data-img="img/amp12.jpg" data-alt="Wooden amp head glowing yellow in a swamp" data-line="Big rhythm and super lead, straight out of the swamp.">Black Waters</button>
-<button type="button" class="pick" aria-pressed="false" data-img="img/amp9.jpg" data-alt="Black and gold amp head on grass at sunset" data-line="Rock rhythm that opens up into a hot lead.">Varshal</button>
-<button type="button" class="pick" aria-pressed="false" data-img="img/amp8.jpg" data-alt="Orange amp head with a desert painted on it" data-line="Fat crunch and a wall of desert fuzz.">No Smoking</button>
-<button type="button" class="pick" aria-pressed="false" data-img="img/amp7.jpg" data-alt="Silver amp head in morning light" data-line="Crystal cleans, warm jazz and the edge of breakup.">Clean Vender</button>
-</div>
-<p style="margin: 20px 0 8px; font-weight: 600">Bass</p>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-<button type="button" class="pick" aria-pressed="false" data-img="img/amp13.jpg" data-alt="Purple bass amp in a neon garage" data-line="Clean and dirty channels, with a gain knob for each.">HEY!!</button>
-<button type="button" class="pick" aria-pressed="false" data-img="img/amp14.jpg" data-alt="Silver bass amp in an operating room" data-line="Classic clean bass with ultra low and ultra high switches.">Clean AF</button>
-<button type="button" class="pick" aria-pressed="false" data-img="img/amp15.jpg" data-alt="Orange bass amp in the mud of a race track" data-line="Bass grind with dirt under its nails.">Grit Mud</button>
-<button type="button" class="pick" aria-pressed="false" data-img="img/amp16.jpg" data-alt="Red bass amp in a graveyard under the moon" data-line="Dark, distorted bass for the heaviest songs.">BlackDeath Mist</button>
-</div>
-</div>
-</section>
-
-<section style="padding: 56px 0 0">
-<img src="img/pedalboard.jpg" alt="Overdrive, Delay and Room pedals" style="display: block; width: 100%; height: auto">
-<div style="padding: 20px 20px 0">
-<h2 style="margin: 0 0 8px; font-family: 'Pirata One', serif; font-weight: 400; font-size: 42px; line-height: 1.05">Pedals and cabinets included</h2>
-<p style="margin: 0">Overdrive, delay and room for guitar. Compressor and drive for bass.</p>
-<p style="margin: 12px 0 0">Six guitar cabinets with two microphones you can move, or load your own IR.</p>
-</div>
-</section>
-
-<section style="padding: 52px 20px 0">
-<h2 style="margin: 0 0 14px; font-family: 'Pirata One', serif; font-weight: 400; font-size: 42px; line-height: 1.05">How to install</h2>
-<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px">
-<li>Unzip the file.</li>
-<li>Copy VND AMPS.vst3 to your VST3 folder.</li>
-<li>Restart your DAW and add it to a track.</li>
-<li>On a Mac, macOS blocks it the first time. <a href="https://github.com/wesick/vnd-downloads#vnd-amps">Unblock it once</a> in Terminal.</li>
-</ol>
-</section>
-
-<div style="height: 56px"></div>
-</div>
-</div>
+<main>
+<section class="band ask" id="signature"><div class="in two">
+ <div><h2 lang="en">Your band, your amp</h2><h2 lang="el">Η μπάντα σου, ο ενισχυτής σου</h2><p lang="en">We are looking for artists, mainly from Greece, to have their own signature amp inside VND AMPS. Players anywhere can then download it for free.</p><p lang="el">Ψάχνουμε καλλιτέχνες, κυρίως από την Ελλάδα, που θέλουν τον δικό τους signature ενισχυτή μέσα στο VND AMPS. Θα τον κατεβάζει δωρεάν όποιος παίζει, όπου κι αν είναι.</p></div>
+ <div><ol lang="en"><li>Message us on the Phase3 Instagram with a link to your music.</li><li>We work out the sound, the name and the look together.</li><li>Your amp goes into the plugin with your logo on it.</li></ol><ol lang="el"><li>Στείλε μας μήνυμα στο Instagram του Phase3, με ένα link για τη μουσική σου.</li><li>Βρίσκουμε μαζί τον ήχο, το όνομα και την εμφάνιση.</li><li>Ο ενισχυτής σου μπαίνει στο plugin, με το λογότυπό σου.</li></ol>
+ <a class="btn" href="https://www.instagram.com/p/DY44nBvjIB1/"><span lang="en">Find us on Instagram</span><span lang="el">Βρες μας στο Instagram</span><small>Phase3</small></a></div>
+</div></section>
+<section class="band" id="artists"><div class="in"><h2>Artists</h2><p lang="en" class="lead">The first signature amp belongs to Vandal, the band behind the plugin.</p><p lang="el" class="lead">Ο πρώτος signature ενισχυτής είναι των Vandal, της μπάντας που φτιάχνει το plugin.</p><div id="artist-list"></div></div></section>
+<section class="band shots" id="amps"><div class="in">
+ <h2 lang="en">Six guitar amps</h2><h2 lang="el">Έξι ενισχυτές κιθάρας</h2><div class="amps" id="guitar"></div>
+ <h2 lang="en">Four bass amps</h2><h2 lang="el">Τέσσερις ενισχυτές μπάσου</h2><div class="amps four" id="bass"></div>
+</div></section>
+<section class="band"><div class="in">
+ <div class="shot"><img src="img/pedals.webp" width="1410" height="780" loading="lazy" alt="Overdrive, Delay, Room"><div><h2 lang="en">Three pedals on the floor</h2><h2 lang="el">Τρία πετάλια στο πάτωμα</h2><p lang="en">Overdrive, Delay and Room. The bar below them holds a gate, palm mute control, a tuner and pitch shift of up to 4 semitones up or down.</p><p lang="el">Overdrive, Delay και Room. Στην μπάρα από κάτω έχεις gate, έλεγχο palm mute, tuner και αλλαγή τόνου έως 4 ημιτόνια πάνω ή κάτω.</p></div></div>
+ <div class="shot"><img src="img/cab.webp" width="1410" height="780" loading="lazy" alt="Cabinet, two microphones"><div><h2 lang="en">Two mics on the cabinet</h2><h2 lang="el">Δύο μικρόφωνα στην καμπίνα</h2><p lang="en">Pick a 2x12 or 4x12 cabinet and drag the mics in front of the speakers, or load your own IR. Save what you like as a preset.</p><p lang="el">Διάλεξε καμπίνα 2x12 ή 4x12 και σύρε τα μικρόφωνα μπροστά στα ηχεία, ή φόρτωσε δικό σου IR. Ό,τι σου αρέσει το σώζεις ως preset.</p></div></div>
+</div></section>
+<section class="band shots" id="install"><div class="in">
+ <h2 lang="en">Install in three steps</h2><h2 lang="el">Εγκατάσταση σε τρία βήματα</h2>
+ <div class="how">
+  <div><h3>Windows</h3><ol><li><span lang="en">Unzip the file you downloaded.</span><span lang="el">Κάνε unzip το αρχείο που κατέβασες.</span></li><li><span lang="en">Copy the folder</span><span lang="el">Αντέγραψε τον φάκελο</span> <code>VND AMPS.vst3</code> <span lang="en">to</span><span lang="el">στο</span> <code>C:\Program Files\Common Files\VST3</code>.</li><li><span lang="en">Restart your DAW.</span><span lang="el">Άνοιξε ξανά το DAW σου.</span></li></ol></div>
+  <div><h3 lang="en">Mac with Apple Silicon</h3><h3 lang="el">Mac με Apple Silicon</h3><ol><li><span lang="en">Unzip and copy</span><span lang="el">Κάνε unzip και αντέγραψε το</span> <code>VND AMPS.vst3</code> <span lang="en">to</span><span lang="el">στο</span> <code>~/Library/Audio/Plug-Ins/VST3</code>.</li><li><span lang="en">macOS blocks the plugin, because Apple has not checked it. Open Terminal and run this once:</span><span lang="el">Το macOS μπλοκάρει το plugin, γιατί δεν έχει περάσει από τον έλεγχο της Apple. Άνοιξε το Terminal και τρέξε μία φορά:</span><code class="cmd" id="cmd">xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/"VND AMPS.vst3"</code><button id="copy-cmd"><span lang="en">Copy command</span><span lang="el">Αντιγραφή εντολής</span></button></li><li><span lang="en">Restart your DAW.</span><span lang="el">Άνοιξε ξανά το DAW σου.</span></li></ol></div>
+ </div>
+</div></section>
+<section class="band" id="questions"><div class="in">
+ <h2 lang="en">Before you download</h2><h2 lang="el">Πριν το κατεβάσεις</h2>
+ <dl>
+  <div><dt><span lang="en">Which programs does it work in?</span><span lang="el">Σε ποια προγράμματα δουλεύει;</span></dt><dd><span lang="en">Any that load VST3 plugins. Logic and GarageBand do not.</span><span lang="el">Σε όσα φορτώνουν VST3. Το Logic και το GarageBand δεν το υποστηρίζουν.</span></dd></div>
+  <div><dt><span lang="en">What computer do I need?</span><span lang="el">Τι υπολογιστή θέλει;</span></dt><dd><span lang="en">64-bit Windows, or a Mac with Apple Silicon and macOS 11 or later. The Mac version comes soon, and there is none for Intel Macs.</span><span lang="el">Windows 64-bit, ή Mac με Apple Silicon και macOS 11 ή νεότερο. Η έκδοση για Mac βγαίνει σύντομα, και για Intel Mac δεν υπάρχει.</span></dd></div>
+  <div><dt><span lang="en">Does it cost anything?</span><span lang="el">Κοστίζει κάτι;</span></dt><dd><span lang="en">No, and you do not need an account.</span><span lang="el">Όχι, και δεν θέλει λογαριασμό.</span></dd></div>
+  <div><dt><span lang="en">How do I get new versions?</span><span lang="el">Πώς παίρνω τις νέες εκδόσεις;</span></dt><dd><span lang="en">With the Update button inside the plugin.</span><span lang="el">Με το κουμπί Update μέσα στο plugin.</span></dd></div>
+  <div><dt><span lang="en">Who makes it?</span><span lang="el">Ποιος το φτιάχνει;</span></dt><dd><span lang="en">Vandal, the band behind Black Waters, with the help of AI tools. The ideas and the decisions are the band's.</span><span lang="el">Οι Vandal, η μπάντα πίσω από τον Black Waters, με τη βοήθεια εργαλείων AI. Οι ιδέες και οι αποφάσεις είναι της μπάντας.</span></dd></div>
+ </dl>
+</div></section>
+<section class="band shots end"><div class="in row"><div><h2 lang="en">Free for Windows, Mac soon</h2><h2 lang="el">Δωρεάν για Windows, σύντομα και για Mac</h2><p>VND AMPS <span id="ver"></span></p></div><div class="dl get"></div></div></section>
+</main>
+<footer><div class="in"><span lang="en">Made by Vandal, with the help of AI</span><span lang="el">Φτιαγμένο από τους Vandal, με τη βοήθεια AI</span><a href="https://www.instagram.com/p/DY44nBvjIB1/"><img class="logo3" src="img/phase3.png" alt="Phase3" width="440" height="205"></a><a href="https://www.instagram.com/p/DY44nBvjIB1/">Instagram</a><a href="https://github.com/wesick/vnd-downloads"><span lang="en">All downloads on GitHub</span><span lang="el">Όλα τα downloads στο GitHub</span></a><span lang="en">VST is a registered trademark of Steinberg Media Technologies GmbH.</span><span lang="el">Το VST είναι σήμα κατατεθέν της Steinberg Media Technologies GmbH.</span></div></footer>
 <script>
-document.querySelectorAll('.pick').forEach(function (b) {
-  b.addEventListener('click', function () {
-    document.querySelectorAll('.pick').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
-    var i = document.getElementById('amp-img');
-    i.src = b.dataset.img; i.alt = b.dataset.alt;
-    document.getElementById('amp-name').textContent = b.textContent;
-    document.getElementById('amp-line').textContent = b.dataset.line;
-  });
-});
+{
+// New version: change VERSION. READY says which files are in the public release.
+const VERSION='0.14.0', READY={Windows:true,Mac:false};
+const at=`https://github.com/wesick/vnd-downloads/releases/download/vnd-amps-v${VERSION}/VND-AMPS-${VERSION}-`;
+const $=i=>document.getElementById(i), T=(en,el)=>`<span lang="en">${en}</span><span lang="el">${el}</span>`;
+// Greek for Greek browsers, English for the rest; #el or #en in the link decides, then the visitor's own choice
+const root=document.documentElement;let saved;try{saved=localStorage.getItem('lang')}catch{}
+const asked=location.hash.slice(1);
+root.lang=/^(en|el)$/.test(asked)?asked:saved||(/^el/i.test(navigator.language)?'el':'en');
+$('lang').addEventListener('click',()=>{root.lang=root.lang=='el'?'en':'el';try{localStorage.setItem('lang',root.lang)}catch{}});
+$('ver').textContent=VERSION;
+const sys=[['Windows','64-bit'],['Mac','Apple Silicon, macOS 11+']];
+for(const g of document.querySelectorAll('.dl'))g.innerHTML=sys.map(([n,d])=>READY[n]
+ ?`<a class="btn" href="${at}${n}.zip"><div>${T('Download for','Download για')} ${n}</div><small>${d}</small></a>`
+ :`<div class="btn wait">${n}<small>${T('Coming soon','Βγαίνει σε λίγο')}</small></div>`).join('');
+const amp=([f,n,en,el])=>`<figure><img src="img/${f}.webp" width="900" height="463" loading="lazy" alt="${n}"><figcaption><b>${n}</b>${T(en,el)}</figcaption></figure>`;
+$('guitar').innerHTML=[['clean','Clean','Blues and jazz','Blues και jazz'],['nosmoking','No Smoking','Desert fuzz','Fuzz της ερήμου'],['poorkid','Poor Kid','British rock','Βρετανικό rock'],['magma','Dark Magma','Modern high gain','Μοντέρνο high gain'],['v65','V65','Stage metal','Metal για σκηνή'],['waters','Black Waters','Vandal signature','Signature των Vandal']].map(amp).join('');
+$('bass').innerHTML=[['cleanaf','Clean AF','All-valve classic','Κλασικός λαμπάτος'],['grit','Grit Mud','Open valve grit','Λαμπάτη βρωμιά'],['mist','Blackdeath Mist','Black and death metal','Black και death metal'],['hey','HEY!!','Clean and dirty together','Clean και dirty μαζί']].map(amp).join('');
+// New artist: one more line, with a logo and an amp photo in img/
+const artists=[
+ {band:'Vandal',logo:'vandal.png',amp:'Black Waters',photo:'waters.webp',en:'A warm lead amp with plenty of gain, in dark wood and yellow smoke.',el:'Ζεστό lead με πολύ gain, μέσα σε σκούρο ξύλο και κίτρινο καπνό.'},
+];
+$('artist-list').innerHTML=artists.map(a=>`<article class="artist"><div><img class="logo" src="img/${a.logo}" alt="${a.band}"><h3>${a.amp}</h3><p>${T(a.en,a.el)}</p></div><img src="img/${a.photo}" alt="${a.amp}, ${a.band}" loading="lazy"></article>`).join('');
+const copy=(b,text)=>{const was=b.innerHTML;b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());b.innerHTML=T('Copied','Αντιγράφηκε')}catch{b.innerHTML=T('Could not copy','Δεν αντιγράφηκε')}setTimeout(()=>b.innerHTML=was,2500)})};
+copy($('copy-link'),()=>location.href.split('#')[0]);copy($('copy-cmd'),()=>$('cmd').textContent);
+}
 </script>
 </body>
 </html>
